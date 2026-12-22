@@ -977,8 +977,8 @@ function parseTokens(tokens: string[], roster: Worker[]): Run {
       const prevKey = prev ? K(prev) : '';
       if ((prevKey === K('ka') || prevKey === K('ki') || prevKey === K('ke')) && pending.length && pending[pending.length - 1]!.idx === i - 2) {
         pending.pop();
-      } else {
-        if (!/^(at|by|in|on)$/.test(prev ?? '')) lastUnknown = { token: t, idx: i };
+      } else if (!/^(at|by|in|on)$/.test(prev ?? '')) {
+        lastUnknown = { token: t, idx: i };
       }
     } else if (KNOWN.has(key)) {
       mark(i, i + 1);
