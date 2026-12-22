@@ -165,8 +165,10 @@ function dayHi(iso: string, today: string): string {
 export function answerVertical(ask: VerticalAsk, w: Worker, p: Profile, today: string): string {
   const n = first(w);
   switch (ask) {
-    case 'month':
-      return `${n} ने पिछले तीस दिन में ${daysHi(p.monthDays)} दिन काम किया${p.monthAbsent ? `, ${numberToHindiWords(p.monthAbsent)} दिन छुट्टी` : ''}।`;
+    case 'month': {
+      const absent = p.monthAbsent ? `, ${numberToHindiWords(p.monthAbsent)} दिन छुट्टी` : '';
+      return `${n} ने पिछले तीस दिन में ${daysHi(p.monthDays)} दिन काम किया${absent}।`;
+    }
     case 'last-advance':
       return p.lastAdvance ? `${n} को आखिरी एडवांस ${dayHi(p.lastAdvance.date, today)}, ${numberToHindiWords(p.lastAdvance.amount)} रुपये।` : `${n} को अभी तक कोई एडवांस नहीं दिया।`;
     case 'last-seen':
