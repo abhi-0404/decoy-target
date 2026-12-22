@@ -94,8 +94,7 @@ export function startSarvamRecording(opts: RecognitionOptions, h: RecognitionHan
         const rms = Math.sqrt(sum / buf.length);
         const now = Date.now();
         if (rms > SPEECH_LEVEL) lastVoice = now;
-        if (lastVoice && now - lastVoice > silenceMs) stopRecorder();
-        else if (!lastVoice && now - startedAt > NO_SPEECH_MS) stopRecorder();
+        if ((lastVoice && now - lastVoice > silenceMs) || (!lastVoice && now - startedAt > NO_SPEECH_MS)) stopRecorder();
       }, 100);
     } catch {
       // No AudioContext: the maximum duration (or the stop button) ends the recording.
