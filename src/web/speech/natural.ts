@@ -26,7 +26,7 @@ export function humanNumbers(text: string): string {
     run = [];
   };
   for (const token of text.split(' ')) {
-    const m = token.match(/^([^,।?!]*)([,।?!]*)$/);
+    const m = /^([^,।?!]*)([,।?!]*)$/.exec(token);
     const word = m?.[1] ?? token;
     const tail = m?.[2] ?? '';
     if (NUMBER_WORDS.has(word)) {
