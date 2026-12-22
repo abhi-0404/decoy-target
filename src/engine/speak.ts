@@ -137,8 +137,7 @@ export function readBack(result: ParseResult, roster: Worker[]): string {
   } else if (implicit.length) {
     // the rest are absent: "राजू, सुरेश पूरा दिन, बाकी सोलह छुट्टी"
     const named = attendance.filter((a) => !a.implicit);
-    parts.push(...groupByDays(named, roster));
-    parts.push(named.length ? `बाकी ${numberToHindiWords(implicit.length)} छुट्टी` : implicit.length === roster.length ? 'सब छुट्टी' : `${numberToHindiWords(implicit.length)} लोग छुट्टी`);
+    parts.push(...groupByDays(named, roster), named.length ? `बाकी ${numberToHindiWords(implicit.length)} छुट्टी` : implicit.length === roster.length ? 'सब छुट्टी' : `${numberToHindiWords(implicit.length)} लोग छुट्टी`);
   } else {
     parts.push(...groupByDays(attendance, roster));
   }
