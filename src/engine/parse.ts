@@ -792,7 +792,7 @@ function parseTokens(tokens: string[], roster: Worker[]): Run {
     }
 
     // "Raju nahi nahi Suresh aaya": the name itself is corrected
-    if (pending.length && !pending[pending.length - 1]!.exceptMode && !corr && !absentPhraseLength(tokens, i)) {
+    if (pending.length && !pending.at(-1)!.exceptMode && !corr && !absentPhraseLength(tokens, i)) {
       const cue = matchCue(tokens, i);
       const j = cue && tokens[cue.end] === SOFT ? cue.end + 1 : (cue?.end ?? 0);
       if (cue && (cue.cue.includes(' ') || !isNahiToken(cue.cue)) && nameSpans[nameSpans.length - 1] === (tokens[i - 1] === SOFT ? i - 1 : i) && j < tokens.length && matchNameAt(tokens, j, index, nameOpts)) {
