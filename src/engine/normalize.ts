@@ -290,7 +290,7 @@ function joinThousands(s: string): string {
  * SOFT (",", "...", "?", "!"), HARD (".", "।") and RS (currency). Devanagari is transliterated first.
  */
 export function tokenize(text: string): string[] {
-  const s = joinThousands(transliterate(text).toLowerCase().replace(/[’‘]/g, "'").replace(/(\d)\s*½/g, '$1.5').replace(/½/g, ' 0.5 ').replace(/₹/g, ' rs ').replace(/\bchh?o[dr]\s*(ke|kar)\b/g, 'chhodkar'));
+  const s = joinThousands(transliterate(text).toLowerCase().replace(/[’‘]/g, "'").replace(/(\d)\s*½/g, '$1.5').replaceAll('½', ' 0.5 ').replaceAll('₹', ' rs ').replace(/\bchh?o[dr]\s*(ke|kar)\b/g, 'chhodkar'));
   const re = /\d+(?:\.\d+)?|[a-z]+(?:'[a-z]+)?|\.{2,}|…|[.]|[,;:!?]/g;
   const out: string[] = [];
   const push = (t: string) => {
