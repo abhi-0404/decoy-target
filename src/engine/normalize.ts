@@ -39,7 +39,7 @@ const VISARGA = 'ः';
 const DEVANAGARI_DIGITS = '०१२३४५६७८९';
 
 function isDevanagari(ch: string): boolean {
-  const c = ch.charCodeAt(0);
+  const c = ch.codePointAt(0)!;
   return (c >= 0x0900 && c <= 0x097f) || c === 0x200c || c === 0x200d;
 }
 
