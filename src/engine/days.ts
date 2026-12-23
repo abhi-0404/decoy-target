@@ -388,7 +388,13 @@ export function analyseDays(tokens: string[], trace: TraceSpan[], env: DayEnv): 
       }
       c.eff = own;
       c.src = k;
-      carry = c.facts0 || c.facts1 || c.lone || c.hasName ? { cls: own, src: k } : k === 0 && header ? { cls: header, src: k } : null;
+      if (c.facts0 || c.facts1 || c.lone || c.hasName) {
+        carry = { cls: own, src: k };
+      } else if (k === 0 && header) {
+        carry = { cls: header, src: k };
+      } else {
+        carry = null;
+      }
       return;
     }
     if (carry) {
