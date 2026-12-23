@@ -43,7 +43,7 @@ export class ApiStore implements Store {
   }
 
   async health(): Promise<Health> {
-    if (!this.cachedHealth) this.cachedHealth = await call<Health>('/health');
+    this.cachedHealth ??= await call<Health>('/health');
     return this.cachedHealth;
   }
 
