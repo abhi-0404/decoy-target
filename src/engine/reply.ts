@@ -52,9 +52,9 @@ export function parseReply(text: string, candidates: Worker[]): Reply {
   }
 
   // 2. yes / no
-  const SOFT_YES = [K('sahi'), K('theek'), K('thik')];
+  const SOFT_YES = new Set([K('sahi'), K('theek'), K('thik')]);
   // "sahi nahi hai" = no
-  const negatedYes = tokens.some((t, x) => SOFT_YES.includes(K(t)) && tokens[x + 1] !== undefined && NO.has(K(tokens[x + 1]!)));
+  const negatedYes = tokens.some((t, x) => SOFT_YES.has(K(t)) && tokens[x + 1] !== undefined && NO.has(K(tokens[x + 1]!)));
   if (negatedYes) return { kind: 'no' };
   const yes = tokens.filter((t) => YES.has(K(t)) && !NO.has(K(t))).length;
   const no = tokens.filter((t) => NO.has(K(t))).length;
