@@ -753,7 +753,7 @@ function parseTokens(tokens: string[], roster: Worker[]): Run {
       }
     }
     // "everyone except Raju came": the status is the rest's, the names stay exceptions
-    if (st && st.days === 1 && !corr && sentRest === null && pending.length && pending.every((p) => p.exceptMode)) {
+    if (st?.days === 1 && !corr && sentRest === null && pending.length && pending.every((p) => p.exceptMode)) {
       let b = i;
       while (b > 0 && tokens[b - 1] !== HARD) b--;
       if (tokens.slice(b, i).some((w) => ALL_WORDS.has(K(w)))) {
