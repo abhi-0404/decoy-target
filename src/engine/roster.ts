@@ -66,7 +66,7 @@ function buildForms(w: Worker): Form[] {
   push(makeForm('full', latin));
   if (latin.length > 1) {
     push(makeForm('first', [latin[0]!]));
-    push(makeForm('last', [latin[latin.length - 1]!]));
+    push(makeForm('last', [latin.at(-1)!]));
     push(makeForm('lastwala', [latin[latin.length - 1]!, 'wala']));
   } else {
     push(makeForm('first', latin));
