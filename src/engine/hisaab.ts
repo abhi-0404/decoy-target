@@ -52,6 +52,9 @@ export function computeHisaab(worker: Worker, entries: Entry[], from: string, to
     payments,
     net: round2(gross - advances - payments),
     lines,
-    money: money.sort((x, y) => (x.date < y.date ? -1 : x.date > y.date ? 1 : 0)),
+    money: money.sort((x, y) => {
+      if (x.date < y.date) return -1;
+      return x.date > y.date ? 1 : 0;
+    }),
   };
 }
