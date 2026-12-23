@@ -105,7 +105,6 @@ function transliterateWord(word: string): string {
               // ज्ञ -> gy
               cluster = 'gy';
               j++;
-              dead = false;
               break;
             }
             continue;
