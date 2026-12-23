@@ -154,7 +154,7 @@ export function askWhich(amb: Ambiguity, roster: Worker[]): string {
   if (!ws.length) return '';
   const names = ws.map(fullName);
   const firsts = ws.map((w) => phoneticKey(firstToken(w.name)));
-  const joined = names.length > 1 ? names.slice(0, -1).join(', ') + ' या ' + names[names.length - 1] : names[0]!;
+  const joined = names.length > 1 ? names.slice(0, -1).join(', ') + ' या ' + names.at(-1)! : names[0]!;
   if (ws.length > 1 && firsts.every((f) => f === firsts[0])) {
     return `${numberToHindiWords(ws.length)} ${firstToken(fullName(ws[0]!))} हैं। ${joined}?`;
   }
