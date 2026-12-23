@@ -773,7 +773,7 @@ function parseTokens(tokens: string[], roster: Worker[]): Run {
       // "sirf Raju aur Suresh aaye" / "Raju aur Suresh hi aaye": a plain "aaye" after only-words means only those came
       const onlyThese =
         !redundant && (!corr || onlyArmed) && !ongoing && pending.length >= 1 && st.generic && st.days === 1 && !HAZRI_KEYS.has(K(tokens[i]!)) &&
-        (onlyArmed || (ONLY_HI.has(K(tokens[i - 1] ?? '')) && nameSpans[nameSpans.length - 1] === i - 1 && !slots.some((x) => x.type === 'att')));
+        (onlyArmed || (ONLY_HI.has(K(tokens[i - 1] ?? '')) && nameSpans.at(-1) === i - 1 && !slots.some((x) => x.type === 'att')));
       onlyArmed = false;
       const corrected = corr !== null;
       if (!redundant) {
