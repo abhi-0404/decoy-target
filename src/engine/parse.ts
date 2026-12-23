@@ -574,7 +574,7 @@ function parseTokens(tokens: string[], roster: Worker[]): Run {
         targets = ko >= 0 ? pending.slice(0, ko + 1) : pending;
       }
       // "Raju gave 500": he is the giver and nobody is named who got it
-      if (ne >= 0 && targets === pending && tokens[nameEndOf(pending[pending.length - 1]!)] === 'gave') doubt = true;
+      if (ne >= 0 && targets === pending && tokens[nameEndOf(pending.at(-1)!)] === 'gave') doubt = true;
       const values = [value, ...more];
       if (more.length && values.length !== targets.length) doubt = true;
       targets.forEach((p, n) => {
