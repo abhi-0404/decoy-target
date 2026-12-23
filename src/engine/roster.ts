@@ -76,7 +76,7 @@ function buildForms(w: Worker): Form[] {
     push(makeForm('hi-full', hi));
     if (hi.length > 1) {
       push(makeForm('hi-first', [hi[0]!]));
-      push(makeForm('hi-last', [hi[hi.length - 1]!]));
+      push(makeForm('hi-last', [hi.at(-1)!]));
     }
   }
   for (const a of w.aliases ?? []) push(makeForm('alias', wordsOf(a)));
