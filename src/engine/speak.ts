@@ -244,11 +244,13 @@ const APP_LINK = 'https://abhi-0404.github.io/munshi-thekedar/';
 
 export function payslipText(h: Hisaab, worker: Worker, contractorName: string): string {
   const lines: string[] = [];
-  lines.push('*Munshi hisaab*');
-  lines.push(`Thekedar: ${contractorName}`);
-  lines.push(`Mazdoor: ${worker.name}`);
-  lines.push(`Period: ${shortDate(h.from)} se ${shortDate(h.to)}`);
-  lines.push('');
+  lines.push(
+    '*Munshi hisaab*',
+    `Thekedar: ${contractorName}`,
+    `Mazdoor: ${worker.name}`,
+    `Period: ${shortDate(h.from)} se ${shortDate(h.to)}`,
+    '',
+  );
   if (h.lines.length) {
     lines.push('Din ka hisaab:');
     for (const l of h.lines) {
