@@ -142,7 +142,7 @@ async function speakBrowser(text: string): Promise<void> {
     for (const part of parts) {
       if (mine.stopped) return;
       await speakPart(part);
-      if (part !== parts[parts.length - 1] && !mine.stopped && isTtsSupported()) {
+      if (part !== parts.at(-1) && !mine.stopped && isTtsSupported()) {
         // An online voice already needs about half a second to start the next sentence.
         const online = pickVoice()?.localService === false;
         await new Promise((r) => setTimeout(r, online ? 0 : part.pause));
