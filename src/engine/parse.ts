@@ -91,7 +91,9 @@ const EN_DAY_WORDS = new Set(['day', 'days', 'shift', 'shifts']);
 /** English dictation: "one and a half days", "1 and a half day", "one day", "two days" (not "two days ago"). */
 function englishDaysAt(tokens: string[], i: number): StatusMatch | null {
   const n = tokens[i];
-  const base = n === 'one' || n === '1' ? 1 : n === 'two' || n === '2' ? 2 : 0;
+  let base = 0;
+  if (n === 'one' || n === '1') base = 1;
+  else if (n === 'two' || n === '2') base = 2;
   if (!base) return null;
   let j = i + 1;
   let days: Days = base === 1 ? 1 : 2;
