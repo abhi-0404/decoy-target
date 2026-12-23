@@ -205,7 +205,8 @@ export function contextSheet(today: string, crew: number, turns: Turn[], profile
     }),
     ...about.flatMap((id) => {
       const p = profiles.find((x) => x.workerId === id);
-      return p ? [`${name(id)}: 30 days ${p.monthDays}, balance ${p.balance}, usual advance ${p.usualAdvance}, last advance ${p.lastAdvance ? `${p.lastAdvance.amount} on ${p.lastAdvance.date}` : 'none'}`] : [];
+      const lastAdvance = p?.lastAdvance ? `${p.lastAdvance.amount} on ${p.lastAdvance.date}` : 'none';
+      return p ? [`${name(id)}: 30 days ${p.monthDays}, balance ${p.balance}, usual advance ${p.usualAdvance}, last advance ${lastAdvance}`] : [];
     }),
   ];
   let out = '';
