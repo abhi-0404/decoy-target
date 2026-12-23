@@ -190,7 +190,7 @@ export function phoneticKey(word: string): string {
   let s = transliterate(word).toLowerCase().replace(/[^a-z]/g, '');
   if (!s) return '';
   s = s
-    .replace(/ph/g, 'f')
+    .replaceAll('ph', 'f')
     .replace(/sh/g, 's')
     .replace(/chh?/g, 'c')
     .replace(/q/g, 'k')
