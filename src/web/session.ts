@@ -311,7 +311,8 @@ function onUtterance(s: SessionState, text: string, source: Source, rawResult: P
     if (!s.micSupported) return bump(s, { ...base, hint, turns: [], phase: 'idle', notice: 'low-confidence' });
     // Spoken: say what is missing and keep the mic open, but never loop: after two such lines wait for a tap.
     const lowCount = s.lowCount + 1;
-    return bump(s, { ...base, hint, turns: [], lowCount, phase: lowCount < (hint?.partial ? MAX_UNCLEAR + 1 : MAX_UNCLEAR) ? 'listening' : 'idle', notice: 'low-confidence' });
+    const lowLimit = hint?.partial ? MAX_UNCLEAR + 1 : MAX_UNCLEAR;
+    return bump(s, { ...base, hint, turns: [], lowCount, phase: lowCount < lowLimit ? 'listening' : 'idle', notice: 'low-confidence' });
   }
   if (result.ambiguities.length > 0) {
     return bump(s, { ...base, phase: 'asking-which', ambiguity: result.ambiguities[0] });
