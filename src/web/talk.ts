@@ -134,7 +134,8 @@ export function answer(ask: Ask, cards: Card[], now: Date = new Date(), total = 
       return off.length ? `आज ${list(off)} छुट्टी पर।` : 'आज कोई छुट्टी पर नहीं।';
     case 'present':
       if (!marked.length) return none;
-      return came.length > 5 ? `आज ${came.length} लोग आए${off.length ? `, ${list(off)} छुट्टी पर` : ''}।` : came.length ? `आज ${list(came)} आए।` : 'आज कोई नहीं आया।';
+      if (came.length > 5) return `आज ${came.length} लोग आए${off.length ? `, ${list(off)} छुट्टी पर` : ''}।`;
+      return came.length ? `आज ${list(came)} आए।` : 'आज कोई नहीं आया।';
     case 'advance':
       return adv.length ? `आज का एडवांस: ${adv.slice(0, 5).map((c) => `${nameHi(c.worker)} ${numberToHindiWords(c.advance)} रुपये`).join(', ')}।` : 'आज किसी को एडवांस नहीं दिया।';
     case 'left': {
