@@ -261,9 +261,11 @@ export function payslipText(h: Hisaab, worker: Worker, contractorName: string): 
     }
     lines.push('');
   }
-  lines.push(`Kul din: ${fmtDays(h.days)}`);
-  lines.push(`Rate: ${formatRupees(h.dailyRate)} per din`);
-  lines.push(`Kamai: ${formatRupees(h.gross)}`);
+  lines.push(
+    `Kul din: ${fmtDays(h.days)}`,
+    `Rate: ${formatRupees(h.dailyRate)} per din`,
+    `Kamai: ${formatRupees(h.gross)}`,
+  );
   if (h.advances > 0) lines.push(`Advance kata: ${formatRupees(h.advances)}`);
   if (h.payments > 0) lines.push(`Payment kata: ${formatRupees(h.payments)}`);
   if (h.net > 0) lines.push(`*Dena hai: ${formatRupees(h.net)}*`);
