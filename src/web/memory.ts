@@ -50,7 +50,7 @@ export function hasPronoun(text: string): boolean {
  */
 export function resolvePronoun(engine: Pick<Engine, 'parse'>, text: string, turns: Turn[], roster: Worker[]): string | null {
   if (!hasPronoun(text)) return null;
-  const last = turns[turns.length - 1];
+  const last = turns.at(-1);
   if (!last || last.workerIds.length !== 1) return null;
   const w = roster.find((x) => x.id === last.workerIds[0]);
   if (!w) return null;
