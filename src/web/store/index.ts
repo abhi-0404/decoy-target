@@ -15,7 +15,7 @@ async function probeHealth(): Promise<Health | null> {
     const res = await fetch(`${API_BASE}/health`, { signal: ctl.signal });
     if (!res.ok) return null;
     const body = (await res.json()) as Partial<Health>;
-    if (!body || body.ok !== true) return null;
+    if (body?.ok !== true) return null;
     return { ok: true, sarvam: body.sarvam === true, version: body.version };
   } catch {
     // no server (static site), blocked, timed out or not JSON
