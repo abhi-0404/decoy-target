@@ -124,10 +124,10 @@ export function collectTranscript(
 ): { text: string; hasFinal: boolean } {
   let hasFinal = false;
   let anyConfident = false;
-  for (let i = 0; i < results.length; i++) {
-    if (results[i].isFinal) {
+  for (const result of Array.from(results)) {
+    if (result.isFinal) {
       hasFinal = true;
-      if ((results[i][0]?.confidence ?? 0) > 0) anyConfident = true;
+      if ((result[0]?.confidence ?? 0) > 0) anyConfident = true;
     }
   }
   let text = '';
