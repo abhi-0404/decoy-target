@@ -37,7 +37,10 @@ const MODE_OPTIONS = {
 export function createVoiceInput(sarvamAvailable: boolean): VoiceInput {
   const web = isRecognitionSupported();
   const sarvam = sarvamAvailable && isSarvamRecordingSupported();
-  const source: SpeechSource = sarvam ? 'sarvam' : web ? 'web-speech' : 'none';
+  let source: SpeechSource;
+  if (sarvam) source = 'sarvam';
+  else if (web) source = 'web-speech';
+  else source = 'none';
 
   // After a Sarvam recording fails, use browser speech for the rest of the session.
   let preferWeb = false;
