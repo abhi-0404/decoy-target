@@ -195,7 +195,7 @@ export function phoneticKey(word: string): string {
     .replace(/chh?/g, 'c')
     .replace(/q/g, 'k')
     .replace(/z/g, 'j')
-    .replace(/w/g, 'v')
+    .replaceAll('w', 'v')
     .replace(/ou/g, 'au')
     .replace(/aa+/g, 'a')
     .replace(/ee+|ii+/g, 'i')
