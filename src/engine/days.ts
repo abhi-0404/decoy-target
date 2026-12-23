@@ -242,7 +242,7 @@ function dayCorrectionBefore(tokens: string[], m: Marker): string | null {
     if (isBoundary(tokens[s])) continue;
     if (absentPhraseLength(tokens, s)) continue;
     const cm = matchCue(tokens, s);
-    if (cm && cm.end === j) return cm.cue;
+    if (cm?.end === j) return cm.cue;
   }
   return null;
 }
