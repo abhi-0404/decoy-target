@@ -87,7 +87,7 @@ const cache = new WeakMap<Worker[], RosterIndex>();
 
 export function buildIndex(roster: Worker[]): RosterIndex {
   const hit = cache.get(roster);
-  if (hit && hit.workers.length === roster.length) return hit;
+  if (hit?.workers.length === roster.length) return hit;
   const idx: RosterIndex = { workers: roster.map((worker, order) => ({ worker, order, forms: buildForms(worker) })) };
   cache.set(roster, idx);
   return idx;
