@@ -348,6 +348,5 @@ export function parseNumberWords(text: string): number | null {
   const tokens = tokenize(text).filter((t) => t !== RS && !isBoundary(t));
   if (!tokens.length) return null;
   const m = parseNumberAt(tokens, 0);
-  if (!m || m.end !== tokens.length) return null;
-  return m.value;
+  return m?.end === tokens.length ? m.value : null;
 }
