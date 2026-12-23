@@ -741,7 +741,7 @@ function parseTokens(tokens: string[], roster: Worker[]): Run {
       i = st.end;
       continue;
     }
-    if (st && pending.length && pending[pending.length - 1]!.subject.t === 'u') {
+    if (st && pending.length && pending.at(-1)!.subject.t === 'u') {
       // "Suresh ka bhai nahi aaya": his status goes to nobody on the crew
       const own = pending.pop()!;
       if (own.subject.t === 'u') noteUnknown(own.subject.heard);
