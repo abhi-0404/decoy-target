@@ -135,8 +135,10 @@ export function answer(ask: Ask, cards: Card[], now: Date = new Date(), total = 
     case 'present':
       if (!marked.length) return none;
       return came.length > 5 ? `आज ${came.length} लोग आए${off.length ? `, ${list(off)} छुट्टी पर` : ''}।` : came.length ? `आज ${list(came)} आए।` : 'आज कोई नहीं आया।';
-    case 'advance':
-      return adv.length ? `आज का एडवांस: ${adv.slice(0, 5).map((c) => `${nameHi(c.worker)} ${numberToHindiWords(c.advance)} रुपये`).join(', ')}।` : 'आज किसी को एडवांस नहीं दिया।';
+    case 'advance': {
+      const paid = adv.slice(0, 5).map((c) => `${nameHi(c.worker)} ${numberToHindiWords(c.advance)} रुपये`).join(', ');
+      return adv.length ? `आज का एडवांस: ${paid}।` : 'आज किसी को एडवांस नहीं दिया।';
+    }
     case 'left': {
       const left = cards.filter((c) => c.days === null);
       return left.length ? (left.length > 5 ? `${left.length} लोगों की हाज़िरी बाकी है।` : `${list(left)} की हाज़िरी बाकी है।`) : 'सबकी हाज़िरी लग गई।';
