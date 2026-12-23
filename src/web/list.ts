@@ -21,6 +21,10 @@ const ORDER: Record<CountKey, number> = { absent: 1, half: 2, dedh: 3, unmarked:
 
 /** In a big crew: the people just named, then money, then absent and half days, and the long "full day" list last. */
 export function exceptionsFirst(cards: Card[]): Card[] {
-  const rank = (c: Card) => (c.pending && !c.implicit ? 0 : c.advance || c.payment ? 0.5 : ORDER[countKey(c.status)]);
+  const rank = (c: Card) => {
+    if (c.pending && !c.implicit) return 0;
+    if (c.advance || c.payment) return 0.5;
+    return ORDER[countKey(c.status)];
+  };
   return cards.map((c, i) => ({ c, i })).sort((a, b) => rank(a.c) - rank(b.c) || a.i - b.i).map((x) => x.c);
 }
