@@ -197,7 +197,10 @@ export function contextSheet(today: string, crew: number, turns: Turn[], profile
   const about = [...new Set([...turns].reverse().flatMap((t) => t.workerIds))].slice(0, 5);
   const lines = [
     `today ${today}, crew ${crew}`,
-    ...turns.map((t) => `said: ${t.workerIds.slice(0, 5).map(name).join(', ')}${t.action ? ` ${t.action.kind} ${t.action.kind === 'attendance' ? t.action.days : t.action.amount}` : ' (asked)'}`),
+    ...turns.map((t) => {
+      const action = t.action ? ' ' + t.action.kind + ' ' + (t.action.kind === 'attendance' ? t.action.days : t.action.amount) : ' (asked)';
+      return `said: ${t.workerIds.slice(0, 5).map(name).join(', ')}${action}`;
+    }),
     ...about.flatMap((id) => {
       const p = profiles.find((x) => x.workerId === id);
       return p ? [`${name(id)}: 30 days ${p.monthDays}, balance ${p.balance}, usual advance ${p.usualAdvance}, last advance ${p.lastAdvance ? `${p.lastAdvance.amount} on ${p.lastAdvance.date}` : 'none'}`] : [];
