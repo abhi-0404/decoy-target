@@ -295,7 +295,7 @@ export function tokenize(text: string): string[] {
   const re = /\d+(?:\.\d+)?|[a-z]+(?:'[a-z]+)?|\.{2,}|…|[.]|[,;:!?]/g;
   const out: string[] = [];
   const push = (t: string) => {
-    const prev = out[out.length - 1];
+    const prev = out.at(-1);
     if (t === SOFT || t === HARD) {
       if (prev === RS && t === HARD) return; // "Rs. 500"
       if (prev === SOFT || prev === HARD) {
