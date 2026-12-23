@@ -193,7 +193,7 @@ export function phoneticKey(word: string): string {
     .replace(/ph/g, 'f')
     .replace(/sh/g, 's')
     .replace(/chh?/g, 'c')
-    .replace(/q/g, 'k')
+    .replaceAll('q', 'k')
     .replace(/z/g, 'j')
     .replace(/w/g, 'v')
     .replace(/ou/g, 'au')
