@@ -1002,10 +1002,12 @@ function parseTokens(tokens: string[], roster: Worker[]): Run {
   tokens.forEach((w, ix) => {
     if (!isNahiToken(w) && w !== 'neither' && w !== 'nor') return;
     const nx = tokens[ix + 1];
-    if (w === 'neither' || w === 'nor') doubt = true;
-    else if (nameSpans.includes(ix) && exceptEnds.has(ix) === false && (nx === undefined || isBoundary(nx) || matchNameAt(tokens, ix + 1, index, nameOpts)) && !isNahiToken(nx === SOFT ? tokens[ix + 2] : nx)) doubt = true;
-    // "500 nahi diya", "absent nahi hai"
-    else if (nx !== undefined && /^(li|di|dena|maang|laga|lage|hai|tha)/.test(nx) && slots.length) doubt = true;
+    if (
+      w === 'neither' || w === 'nor' ||
+      (nameSpans.includes(ix) && exceptEnds.has(ix) === false && (nx === undefined || isBoundary(nx) || matchNameAt(tokens, ix + 1, index, nameOpts)) && !isNahiToken(nx === SOFT ? tokens[ix + 2] : nx)) ||
+      // "500 nahi diya", "absent nahi hai"
+      (nx !== undefined && /^(li|di|dena|maang|laga|lage|hai|tha)/.test(nx) && slots.length)
+    ) doubt = true;
   });
   // "wants 500 advance", "500 chahiye": not given yet
   if (tokens.some((w) => NOT_GIVEN.has(K(w))) && slots.some((s) => s.type === 'money')) doubt = true;
