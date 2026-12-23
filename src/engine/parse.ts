@@ -907,7 +907,7 @@ function parseTokens(tokens: string[], roster: Worker[]): Run {
     if (nm) {
       const before: NameMatch | null = prevName !== null && prevName.end === nm.start ? prevName : null;
       prevName = nm;
-      if (before && before.candidates.length === 1) {
+      if (before?.candidates.length === 1) {
         const one = before.candidates[0]!;
         // "Kumar wala Ramesh": the same man, said surname first
         if (nm.candidates.some((c) => c.worker === one.worker)) {
