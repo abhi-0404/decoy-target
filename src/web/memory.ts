@@ -86,7 +86,7 @@ function calls(name: string, roster: Worker[]): Worker[] {
 export function resolveAlso(text: string, turns: Turn[], roster: Worker[]): string | null {
   const t = plain(text);
   const m = t.match(/^(?:और |aur )?(.+?)(?: को| का| की| ko| ka| ki)? (?:भी|bhi)$/);
-  const last = turns[turns.length - 1];
+  const last = turns.at(-1);
   const action = last?.action;
   // a past day is never repeated into today
   if (!m || !action || last.dayOffset) return null;
