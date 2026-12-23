@@ -276,8 +276,6 @@ export function payslipText(h: Hisaab, worker: Worker, contractorName: string): 
   if (h.net > 0) lines.push(`*Dena hai: ${formatRupees(h.net)}*`);
   else if (h.net === 0) lines.push('*Hisaab barabar hai: Rs 0*');
   else lines.push(`*Zyada diya gaya: ${formatRupees(-h.net)}*`);
-  lines.push('');
-  lines.push('Munshi se bheja gaya');
-  lines.push(APP_LINK);
+  lines.push('', 'Munshi se bheja gaya', APP_LINK);
   return lines.join('\n');
 }
