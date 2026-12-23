@@ -120,7 +120,10 @@ export function useVoiceFlow(env: FlowEnv): VoiceFlow {
           const now = stateRef.current;
           const heard = (guesses?.length ? guesses : [text]).map((g) => g.trim()).filter((g) => g && !isEcho(g, lastSpoken()));
           const names = now.ambiguity?.candidateIds.map((id) => env.roster.find((w) => w.id === id)).filter((w): w is Worker => !!w) ?? [];
-          const clean = mode === 'reply' ? bestReply(env.engine, names, heard) : now.turns.length && heard[0] && hasPronoun(heard[0]) ? repair(heard[0]) : bestGuess(env.engine, env.roster, heard, LOW_CONFIDENCE);
+          let clean;
+          if (mode === 'reply') clean = bestReply(env.engine, names, heard);
+          else if (now.turns.length && heard[0] && hasPronoun(heard[0])) clean = repair(heard[0]);
+          else clean = bestGuess(env.engine, env.roster, heard, LOW_CONFIDENCE);
           if (clean) route(clean, source, mode);
           else dispatch({ type: 'heard-nothing' });
         },
