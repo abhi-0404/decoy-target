@@ -65,7 +65,8 @@ export class ApiStore implements Store {
     if (from) q.set('from', from);
     if (to) q.set('to', to);
     const qs = q.toString();
-    return call<Entry[]>(`/entries${qs ? `?${qs}` : ''}`);
+    const suffix = qs ? `?${qs}` : '';
+    return call<Entry[]>(`/entries${suffix}`);
   }
 
   addEntries(entries: NewEntry[], saveId?: string): Promise<Entry[]> {
