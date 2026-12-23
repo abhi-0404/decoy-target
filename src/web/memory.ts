@@ -174,7 +174,8 @@ export function answerVertical(ask: VerticalAsk, w: Worker, p: Profile, today: s
     case 'last-seen':
       return p.lastSeen ? `${n} आखिरी बार ${dayHi(p.lastSeen, today)} आया था।` : `${n} की कोई हाज़िरी नहीं मिली।`;
     case 'balance':
-      return p.balance > 0 ? `${n} को कुल ${numberToHindiWords(p.balance)} रुपये देने हैं।` : p.balance < 0 ? `${n} को ${numberToHindiWords(-p.balance)} रुपये ज़्यादा दिए जा चुके हैं।` : `${n} का हिसाब बराबर है।`;
+      if (p.balance > 0) return `${n} को कुल ${numberToHindiWords(p.balance)} रुपये देने हैं।`;
+      return p.balance < 0 ? `${n} को ${numberToHindiWords(-p.balance)} रुपये ज़्यादा दिए जा चुके हैं।` : `${n} का हिसाब बराबर है।`;
   }
 }
 
