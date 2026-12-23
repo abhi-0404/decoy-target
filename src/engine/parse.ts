@@ -822,7 +822,7 @@ function parseTokens(tokens: string[], roster: Worker[]): Run {
     // amounts ("de do" / "kar do" is the verb, not the number 2)
     if (parseNumberAt(tokens, i)) onlyArmed = false;
     const num = IMPERATIVE_PREV.has(K(tokens[i - 1] ?? '')) && K(t) === K('do') ? null : parseNumberAt(tokens, i);
-    if (num && num.end === i + 1 && tokens[i + 1] === t && (parseNumberAt(tokens, i + 1)?.end ?? 0) > i + 2) {
+    if (num?.end === i + 1 && tokens[i + 1] === t && (parseNumberAt(tokens, i + 1)?.end ?? 0) > i + 2) {
       mark(i, i + 1); // "paanch paanch sau" = five hundred each
       i++;
       continue;
