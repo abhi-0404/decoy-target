@@ -28,7 +28,7 @@ export function remember(turns: Turn[], turn: Turn): Turn[] {
 /** The turn a confirmed sentence leaves behind. People filled in by "sab aaye" are not who it was about. */
 export function turnOf(result: ParseResult): Turn {
   const named = result.actions.filter((a) => a.kind !== 'attendance' || !a.implicit);
-  const last = named[named.length - 1];
+  const last = named.at(-1);
   return { workerIds: [...new Set(named.map((a) => a.workerId))], ...(last ? { action: last } : {}), ...(result.dayOffset ? { dayOffset: result.dayOffset } : {}) };
 }
 
