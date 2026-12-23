@@ -122,7 +122,7 @@ export function profileOf(engine: Pick<Engine, 'computeHisaab'>, worker: Worker,
   const month = engine.computeHisaab(worker, mine, addDays(today, -29), today);
   const adv = (all.money ?? []).filter((m) => m.kind === 'advance');
   const recent = adv.slice(-10).map((m) => m.amount).sort((a, b) => a - b);
-  const last = adv[adv.length - 1];
+  const last = adv.at(-1);
   return {
     workerId: worker.id,
     monthDays: month.days,
