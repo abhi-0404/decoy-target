@@ -53,14 +53,13 @@ export function aboutOf(engine: Pick<Engine, 'parse'>, roster: Worker[], text: s
   const last = has(t, ['आखिरी', 'आख़िरी', 'aakhri', 'last']);
   const count = has(t, ['कितने', 'कितना', 'kitne', 'kitna', 'how many', 'how much']);
   const money = has(t, ['एडवांस', 'advance', 'उधार', 'udhaar']);
-  const over: VerticalAsk | null =
-    parsed.query && count && has(t, ['बाकी', 'baaki', 'baki', 'बकाया', 'bakaya']) && !has(t, ['हिसाब', 'hisaab', 'हफ्ते', 'hafte']) ? 'balance'
-    : entry || /\d/.test(t) ? null
-    : money && (when || last) ? 'last-advance'
-    : count && has(t, ['दिन', 'din', 'days']) ? 'month'
-    : (has(t, ['बकाया', 'bakaya', 'balance', 'बैलेंस']) && !has(t, ['दिया', 'दिए', 'diya', 'diye'])) || (has(t, ['बाकी', 'baaki', 'baki']) && count) ? 'balance'
-    : when ? 'last-seen'
-    : null;
+  let over: VerticalAsk | null = null;
+  if (parsed.query && count && has(t, ['बाकी', 'baaki', 'baki', 'बकाया', 'bakaya']) && !has(t, ['हिसाब', 'hisaab', 'हफ्ते', 'hafte'])) over = 'balance';
+  else if (entry || /\d/.test(t)) over = null;
+  else if (money && (when || last)) over = 'last-advance';
+  else if (count && has(t, ['दिन', 'din', 'days'])) over = 'month';
+  else if ((has(t, ['बकाया', 'bakaya', 'balance', 'बैलेंस']) && !has(t, ['दिया', 'दिए', 'diya', 'diye'])) || (has(t, ['बाकी', 'baaki', 'baki']) && count)) over = 'balance';
+  else if (when) over = 'last-seen';
   if (!asks && !rate && !over) return null;
   const bare = t.replace(/^(क्या|kya|did|is|was) /, '').replace(/ (क्या|kya)$/, '');
   const words = bare.split(' ');
