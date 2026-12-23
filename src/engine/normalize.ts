@@ -71,7 +71,7 @@ function transliterateWord(word: string): string {
     }
     if (INDEPENDENT_VOWELS[ch] !== undefined) {
       let v = INDEPENDENT_VOWELS[ch]!;
-      const prev = units[units.length - 1];
+      const prev = units.at(-1);
       // आए -> aaye, आई -> aayee: glide between a vowel and a following front vowel.
       if (prev && prev.v !== '' && (v === 'e' || v === 'i' || v === 'ai')) v = 'y' + v;
       let nasal = '';
