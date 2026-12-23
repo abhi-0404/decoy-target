@@ -163,7 +163,7 @@ function findMarkers(tokens: string[]): Marker[] {
       i++;
     } else if (AGO.has(k) && i > 0 && AGO_UNITS.has(K(tokens[i - 1]!))) {
       out.push({ start: i - 1, end: i + 1, day: 'unclear', since: false });
-    } else if (TARIKH.has(k) && i > 0 && /^[0-9]+$/.test(tokens[i - 1]!) && KO.has(K(tokens[i + 1] ?? ''))) {
+    } else if (TARIKH.has(k) && i > 0 && /^\d+$/.test(tokens[i - 1]!) && KO.has(K(tokens[i + 1] ?? ''))) {
       out.push({ start: i - 1, end: i + 1, day: 'unclear', since: false });
     } else if (t === 'yesterday') {
       if (tokens[i - 1] === 'before' && tokens[i - 2] === 'day') out.push({ start: i - 2, end: i + 1, day: 'past2', since: false });
