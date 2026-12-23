@@ -459,7 +459,7 @@ function parseTokens(tokens: string[], roster: Worker[]): Run {
       if (s.type !== 'money' || s.subject || s.corr) continue;
       if (!s.kind && !s.weak) continue;
       if (lastSubject) s.subject = lastSubject;
-      else if (unboundPending.length) s.subject = unboundPending[unboundPending.length - 1]!.subject;
+      else if (unboundPending.length) s.subject = unboundPending.at(-1)!.subject;
     }
     // kinds
     const money = mine.filter((s) => s.type === 'money');
