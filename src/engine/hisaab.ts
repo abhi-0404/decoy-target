@@ -32,7 +32,10 @@ export function computeHisaab(worker: Worker, entries: Entry[], from: string, to
     }
   }
   const lines = [...latest.entries()]
-    .sort((x, y) => (x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0))
+    .sort((x, y) => {
+      if (x[0] < y[0]) return -1;
+      return x[0] > y[0] ? 1 : 0;
+    })
     .map(([date, v]) => ({ date, days: v.days, transcript: v.entry.transcript }));
   const days = lines.reduce((s, l) => s + l.days, 0);
   const gross = round2(days * worker.dailyRate);
