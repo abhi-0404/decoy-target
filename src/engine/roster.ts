@@ -102,8 +102,8 @@ export function tokenScore(spoken: string, form: string, reserved = false): numb
   if (a === b) return 0.99;
   if (reserved) return 0;
   // Shyam / Sham: ignore a glide y
-  const ay = a.replace(/y/g, '');
-  if (ay.length >= 3 && ay === b.replace(/y/g, '')) return 0.95;
+  const ay = a.replaceAll('y', '');
+  if (ay.length >= 3 && ay === b.replaceAll('y', '')) return 0.95;
   if (Math.min(a.length, b.length) < 4) return 0;
   let s = jaroWinkler(a, b);
   const sa = skeleton(a);
