@@ -8,7 +8,10 @@ const K_ENTRIES = 'munshi.entries.v1';
 const K_SETTINGS = 'munshi.settings.v1';
 
 function uid(prefix: string): string {
-  const rnd = typeof crypto !== 'undefined' && 'randomUUID' in crypto ? crypto.randomUUID().slice(0, 8) : Math.random().toString(36).slice(2, 10);
+  const rnd =
+    typeof crypto.randomUUID === 'function'
+      ? crypto.randomUUID().slice(0, 8)
+      : Array.from(crypto.getRandomValues(new Uint8Array(4)), (b) => b.toString(16).padStart(2, '0')).join('');
   return `${prefix}-${rnd}`;
 }
 
